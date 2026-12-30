@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Olho na Folha | Sindiserve-Canindé</title>
+<meta name="description" content="Consulte a folha de pagamento dos servidores de Canindé de São Francisco por secretaria, cargo e mês."><meta name="theme-color" content="#373536">
+<!--SITE-->
+<style>
+:root{color-scheme:light;--vermelho:#ee3239;--vermelhoTx:#c81d25;--grafite:#373536;--fundo:#f1f2f4;--sup:#fff;--tx:#262425;--tx2:#5d5a5c;--linha:#dcdde1;--azul:#257de0;--azulFraco:#a9cdf5;--trilha:#e6eef8;--link:#175fb0;--aviso:#fff1c9;--avisoTx:#5f4500;
+--titulo:Bahnschrift,"Roboto Condensed","Arial Narrow","Helvetica Neue",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tx);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main,.larg{max-width:1120px;margin:auto;padding:0 20px}p{margin:0}.s{color:var(--tx2);font-size:14px}
+h1,h2,.nums b{font-family:var(--titulo);font-stretch:75%;font-weight:700}
+h1{color:var(--vermelho);font-size:clamp(40px,7.4vw,84px);line-height:.95;margin:0;letter-spacing:-.01em}
+h2{font-size:25px;line-height:1.15;margin:0 0 4px}
+header{background:var(--sup)}.marca{display:flex;align-items:center;gap:28px;padding-top:20px;padding-bottom:20px}.marca img{height:auto;flex:none}.marca .olho{width:230px}.marca .sind{width:132px;margin-left:auto}.marca p{font-size:18px;margin-top:10px;max-width:34em}
+.painel{background:var(--grafite);border-top:6px solid var(--vermelho);padding:16px 0 20px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filtros label{font-size:14px;color:#fff;display:grid;gap:4px}
+.filtros select,.filtros input,.filtros button{border-color:#fff}#sec{max-width:300px}
+select,input,button{font:inherit;color:var(--tx);background:var(--sup);border:1px solid #85888f;border-radius:4px;min-height:44px;padding:6px 11px}
+button{cursor:pointer}button:hover{background:var(--trilha)}:focus-visible{outline:3px solid var(--azul);outline-offset:2px}.painel :focus-visible{outline-color:#ffd34d}button:disabled{opacity:.45;cursor:default}
+button.acao{background:var(--vermelhoTx);border-color:var(--vermelhoTx);color:#fff;font-weight:600}button.acao:hover{background:#a3151c}
+.mes{display:flex;gap:4px}.busca{flex:1;min-width:210px}.busca input{width:100%}
+section{background:var(--sup);padding:22px;margin:18px 0}
+.nums{display:grid;grid-template-columns:1.7fr 1fr 1.25fr 1fr;gap:20px;align-items:start}.nums b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}.nums div:first-child b{font-size:clamp(38px,5vw,54px);line-height:1;color:var(--vermelhoTx)}.nums .s{display:block}
+.estado{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px;color:var(--tx2)}.estado button{min-height:36px;padding:3px 12px}
+.abas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:3px solid var(--grafite);margin:-22px -22px 20px;padding:12px 22px 0}.abas button{border:0;border-radius:4px 4px 0 0;font-weight:600;background:var(--trilha)}.abas button[aria-pressed=true]{background:var(--grafite);color:#fff}
+.opc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}.opc button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:#fff}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px}h3{font-size:16px;margin:0 0 6px}.dois li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--linha);padding:6px 0}.dois ul{list-style:none;margin:0;padding:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:12px}.am{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.pilha button{flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;border-radius:0}.pilha .on{background:#fbdcdd;box-shadow:0 4px 0 var(--vermelho)}.graf{padding-bottom:4px}.pilha i,.cols.pilha button:hover i{border-radius:0}
+.aviso{background:var(--aviso);color:var(--avisoTx);border-left:6px solid #e0a100;padding:10px 14px;margin:18px 0;font-size:15px}.aviso:empty{display:none}
+.graf{overflow-x:auto;margin-top:16px}.cols{display:flex;gap:2px;align-items:flex-end;height:210px;min-width:640px;border-bottom:2px solid var(--grafite)}
+.cols button{flex:1;height:100%;min-height:0;min-width:0;padding:0;border:0;background:none;display:flex;align-items:flex-end}
+.cols i{display:block;width:100%;background:var(--azul);border-radius:4px 4px 0 0}.cols button:hover i{background:var(--link)}.cols .on i,.cols .on:hover i{background:var(--vermelho)}
+.cols .falta i{background:repeating-linear-gradient(45deg,var(--azul) 0 4px,transparent 4px 8px);border:1px solid var(--azul)}.cols .falta.on i{background:repeating-linear-gradient(45deg,var(--vermelho) 0 4px,transparent 4px 8px);border-color:var(--vermelho)}
+.anos{display:flex;gap:2px;min-width:640px;font-size:14px;color:var(--tx2)}.anos span{border-left:2px solid var(--grafite);padding-left:6px}
+.rol{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%}th{font-size:14px;text-align:left;font-weight:600;border-bottom:2px solid var(--grafite);padding:7px 8px;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--linha)}tbody tr:hover{background:#f7f9fc}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lk{border:0;background:none;color:var(--link);padding:0;min-height:28px;text-align:left}.lk:hover{text-decoration:underline;background:none}td .lk{font-weight:600}
+.barra{height:7px;background:var(--trilha);margin-top:4px;min-width:120px}.barra i{display:block;height:100%;background:var(--azul);border-radius:0 4px 4px 0}
+.trilha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.trilha:not(:empty){margin-bottom:8px}.topo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+#dica{position:fixed;pointer-events:none;background:var(--grafite);color:#fff;padding:7px 10px;border-radius:4px;font-size:14px;display:none;z-index:9}
+footer{padding:4px 0 40px;max-width:75ch}.rodape{display:none;width:130px;height:auto;margin-bottom:12px}footer p+p{margin-top:8px}
+@media(max-width:820px){.dois{grid-template-columns:1fr;gap:18px}.nums{grid-template-columns:1fr 1fr}.nums div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.op{display:none}main,.larg{padding-left:14px;padding-right:14px}section{padding:16px 14px}.abas{margin:-16px -14px 16px;padding:10px 10px 0}.abas button{flex:1;padding:6px 4px;font-size:15px}.marca{gap:14px;padding-top:14px;padding-bottom:14px}.marca{flex-wrap:wrap}.marca .olho{width:118px}.marca>div{flex:1;min-width:0}.marca .sind{display:none}.rodape{display:block!important}.marca p{font-size:15px;margin-top:6px}
+.filtros{display:grid;grid-template-columns:1fr 1fr}.filtros label{min-width:0}.filtros select{width:100%;min-width:0}.filtros label:first-child,.filtros .lsec,.busca{grid-column:1/-1}.filtros label:first-child,.filtros .lsec{order:-1}.mes button{min-width:48px}#sec{max-width:none}.nums b{font-size:23px}}
+@media print{.painel,button.acao{display:none}section{break-inside:avoid}}
+</style></head><body>
+<header><div class="larg marca"><img class="olho" src="/*OLHO*/" width="640" height="392" alt=""><div><h1>De Olho na Folha</h1><p>O Sindiserve facilita a sua consulta: veja quanto o município paga, por secretaria, cargo e servidor, mês a mês.</p><div class="estado" id="estado" hidden><span id="estadoTx" role="status"></span><button id="atual">Atualizar</button></div></div><img class="sind" src="/*LOGO*/" width="520" height="401" alt="Sindiserve-Canindé, Sindicato dos Servidores Públicos Municipais de Canindé de São Francisco/SE"></div>
+<div class="painel"><div class="larg filtros">
+<label>Mês<span class="mes"><button id="ant" aria-label="Mês anterior">◀</button><select id="mes"></select><button id="prox" aria-label="Próximo mês">▶</button></span></label>
+<label>Poder<select id="poder"><option value="p">Prefeitura</option><option value="c">Câmara Municipal</option><option value="t">Prefeitura e Câmara</option></select></label>
+<label class="lsec">Secretaria<select id="sec"></select></label>
+<label>Vínculo<select id="vinc"></select></label>
+<label class="busca">Buscar servidor ou cargo<input id="busca" type="search" placeholder="Digite pelo menos 3 letras"></label></div></div></header>
+<main><div class="aviso" id="aviso" role="status"></div>
+<section><div class="nums" id="nums"></div></section>
+<section><h2 id="gt"></h2><p class="s">Remuneração bruta de cada mês, sem o 13º. Clique em uma coluna para abrir o mês. Colunas listradas: falta alguma base no portal. <span id="maior"></span></p><div class="graf"><div class="cols" id="cols"></div><div class="anos" id="anos"></div></div></section>
+<section><div class="abas" id="abas" role="group" aria-label="O que ver"></div><div class="trilha" id="trilha"></div><div class="topo"><div><h2 id="tt"></h2><p class="s" id="ts"></p></div><button class="acao" id="csv">Baixar planilha</button></div><div id="extra"></div><div class="rol"><table id="tab"></table></div><p style="margin-top:12px"><button class="acao" id="mais" hidden>Mostrar mais</button></p></section>
+<footer class="s"><img class="rodape" src="/*LOGO*/" width="520" height="401" alt="Sindiserve-Canindé"><p>De Olho na Folha é uma iniciativa do Sindiserve-Canindé.</p><p>Fonte: Portal da Transparência do município (sistema Ágape). Dados reunidos em <span id="ger"></span>. Um servidor com dois vínculos conta duas vezes. “Bruto” é tudo o que foi pago no mês, incluindo férias, adicionais e atrasados. O portal informa apenas os descontos de INSS e imposto de renda.</p><p>A SMTT publica nomes e cargos, mas não os valores, por isso não entra nas somas em reais. Em alguns meses o contador do portal mostra menos servidores do que a lista que ele mesmo exporta; aqui vale a lista.</p></footer></main><div id="dica"></div>
+<script>
+const D=/*DADOS*/null;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=v=>v==null?'não publicado':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),N=v=>v.toLocaleString('pt-BR');
+const NM=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro','13º salário'];
+const nomeMes=c=>{const[a,m]=c.split('-');return NM[m-1]+(m=='13'?' de ':' de ')+a};
+const TODOS=Object.keys(D.meses),NORMAIS=TODOS.filter(c=>!c.endsWith('-13')),CAM=D.sec.indexOf('Câmara Municipal');
+const E0={mes:NORMAIS.at(-1),aba:'lista',lado:'e',med:'n',poder:'p',vinc:-1,sec:-1,cargo:-1,pessoa:-1,q:''};let S={...E0},limite=200,ordem=null,planilha=[];
+const semAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),PB=D.pessoas.map(semAc),CB=D.cargo.map(semAc);
+const passa=r=>(S.poder=='t'||(S.poder=='c')==(r[1]==CAM))&&(S.vinc<0||r[3]==S.vinc);
+function recorte(c){const q=semAc(S.q.trim());return(D.meses[c]||[]).filter(r=>S.pessoa>=0?r[0]==S.pessoa:passa(r)&&(S.sec<0||r[1]==S.sec)&&(q.length>2?PB[r[0]].includes(q)||CB[r[2]].includes(q):S.cargo<0||r[2]==S.cargo))}
+const soma=(l,k)=>{let t=0,a=0;for(const r of l)if(r[k]!=null){t+=r[k];a=1}return a||!l.length?t:null};
+const precisa=()=>S.poder=='c'?['cmcaninde']:['pmcaninde','fmscaninde','semedcaninde','fmascaninde',...(S.poder=='t'?['cmcaninde']:[])];
+const faltam=c=>precisa().filter(b=>!(D.bases[c]||[]).includes(b));
+const anterior=c=>{if(c.endsWith('-13'))return;let[a,m]=c.split('-').map(Number);m--;if(!m){m=12;a--}const p=a+'-'+String(m).padStart(2,'0');return D.meses[p]&&!faltam(p).length&&!faltam(c).length?p:undefined};
+const varia=(a,b)=>a==null||b==null||!b?'—':(a>=b?'▲ ':'▼ ')+Math.abs((a/b-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+function grupo(l,k){const g=new Map;for(const r of l){if(!g.has(r[k]))g.set(r[k],[]);g.get(r[k]).push(r)}return g}
+S.mes=[...NORMAIS].reverse().find(c=>!faltam(c).length)||S.mes;
+function listaSec(){const l=D.sec.map((n,i)=>[n,i]).filter(([,i])=>S.poder=='t'||(S.poder=='c')==(i==CAM)).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));
+ $('sec').innerHTML=(S.poder=='c'?'':'<option value="-1">Todas as secretarias</option>')+l.map(([n,i])=>`<option value="${i}">${E(n)}</option>`).join('');$('sec').value=S.poder=='c'?CAM:S.sec}
+function ir(o){Object.assign(S,o);limite=200;desenha()}
+const lk=(o,t)=>`<button class="lk" data-ir='${JSON.stringify(o)}'>${E(t)}</button>`;
+function desenha(){
+ const l=recorte(S.mes),ap=anterior(S.mes),la=ap?recorte(ap):null,b=soma(l,6),busca=S.q.trim().length>2,ix=TODOS.indexOf(S.mes);
+ $('mes').value=S.mes;$('poder').value=S.poder;$('vinc').value=S.vinc;listaSec();$('ant').disabled=ix<1;$('prox').disabled=ix==TODOS.length-1;
+ const f=faltam(S.mes);$('aviso').textContent=f.length&&S.pessoa<0?`Em ${nomeMes(S.mes)} o portal não traz: ${f.map(x=>D.nomesBases[x]).join(', ')}. O total deste mês está incompleto.`:'';
+ const v=la?varia(b,soma(la,6)):'—';
+ $('nums').innerHTML=[['Total bruto',R(b),S.mes.endsWith('-13')?'13º salário':la?v+' em relação ao mês anterior':'Sem mês anterior completo para comparar'],['Vínculos na folha',N(l.length),la?(l.length-la.length>=0?'+':'')+N(l.length-la.length)+' em relação ao mês anterior':''],['Líquido (após INSS e IR)',R(soma(l,8)),''],['Média bruta por vínculo',R(b==null||!l.length?null:b/l.filter(r=>r[6]!=null).length),'']].map(x=>`<div><span class="s">${x[0]}</span><b>${x[1]}</b><span class="s">${x[2]}</span></div>`).join('');
+ const onde=S.pessoa>=0?D.pessoas[S.pessoa]:busca?`Busca “${S.q.trim()}”${S.sec>=0?' em '+D.sec[S.sec]:''}`:S.cargo>=0?D.cargo[S.cargo]:S.sec>=0?D.sec[S.sec]:{p:'Prefeitura',c:'Câmara Municipal',t:'Prefeitura e Câmara'}[S.poder];
+ $('gt').textContent='Evolução: '+onde;
+ const ser=NORMAIS.map(c=>[c,recorte(c)]).map(([c,x])=>[c,soma(x,6),x.length]),mx=Math.max(1,...ser.map(x=>x[1]||0));
+ $('cols').innerHTML=ser.map(([c,t,n])=>`<button data-ir='{"mes":"${c}"}' class="${c==S.mes?'on ':''}${faltam(c).length&&S.pessoa<0?'falta':''}" data-d="${nomeMes(c)}: ${R(n?t:0)}, ${N(n)} vínculos" aria-label="${nomeMes(c)}: ${R(n?t:0)}"><i style="height:${(t||0)/mx*100}%"></i></button>`).join('');
+ const mm=ser.find(x=>x[1]===mx);$('maior').textContent=mm?`Maior valor: ${R(mx)}, em ${nomeMes(mm[0])}.`:'';
+ const an={};NORMAIS.forEach(c=>an[c.slice(0,4)]=(an[c.slice(0,4)]||0)+1);$('anos').innerHTML=Object.entries(an).map(([a,n])=>`<span style="flex:${n}">${a}</span>`).join('');
+ const tr=[];if(S.sec>=0||S.pessoa>=0||busca){tr.push(lk({sec:-1,cargo:-1,pessoa:-1,q:''},'Todas as secretarias'));if(S.pessoa>=0&&busca)tr.push(lk({pessoa:-1},'Busca'));else if(!busca&&S.sec>=0&&(S.cargo>=0||S.pessoa>=0))tr.push(lk({cargo:-1,pessoa:-1},D.sec[S.sec]));if(!busca&&S.cargo>=0&&S.pessoa>=0)tr.push(lk({pessoa:-1},D.cargo[S.cargo]))}
+ $('trilha').innerHTML=tr.join('<span class="s">›</span>')+(tr.length?'<span class="s">›</span> <span>'+E(onde)+'</span>':'');
+ $('extra').innerHTML='';$('abas').hidden=S.pessoa>=0;$('abas').style.display=S.pessoa>=0?'none':'';
+ $('abas').innerHTML=[['lista','Secretarias e cargos'],['mudou','O que mudou'],['vinc','Vínculos']].map(([k,n])=>`<button data-ir='{"aba":"${k}"}' aria-pressed="${S.aba==k}">${n}</button>`).join('');
+ if(S.pessoa>=0)pessoa();else if(S.aba=='mudou')mudou(l,la,onde,ap);else if(S.aba=='vinc')vinculos(l,la,onde);else if(busca||S.cargo>=0)gente(l,onde);else grupos(l,la,S.sec>=0?2:1,b)}
+function tabela(cab,lin,corta){planilha=[cab.map(c=>c[0]),...lin.map(r=>r.map(c=>c.v))];const m=corta?lin.slice(0,limite):lin;
+ $('tab').innerHTML='<thead><tr>'+cab.map(c=>`<th scope="col" class="${c[1]||''}">${c[0]}</th>`).join('')+'</tr></thead><tbody>'+(m.map(r=>'<tr>'+r.map((c,i)=>`<td class="${cab[i][1]||''}">${c.h??E(c.v)}</td>`).join('')+'</tr>').join('')||'<tr><td>Nenhum registro neste mês. Escolha outro mês ou limpe os filtros.</td></tr>')+'</tbody>';$('mais').hidden=m.length==lin.length}
+const GV=['Efetivos','Contratados','Comissionados','Outros'],COR=['#257de0','#f47230','#00b894','#f2a600'],gv=D.vinc.map(v=>v=='Estatutário'?0:v=='Contrato Temporário'?1:v=='Comissionado'?2:3);
+const sinal=v=>(v>=0?'+ ':'− ')+R(Math.abs(v)),opc=(k,l)=>'<div class="opc">'+l.map(([v,n])=>`<button data-ir='{"${k}":"${v}"}' aria-pressed="${S[k]==v}">${n}</button>`).join('')+'</div>';
+function mudou(l,la,onde,ap){
+ $('tt').textContent='O que mudou: '+onde;
+ if(!la){$('ts').textContent=S.mes.endsWith('-13')?'O 13º não tem mês anterior para comparar. Escolha um mês comum.':'Para comparar, este mês e o anterior precisam estar completos no portal. Escolha outro mês.';tabela([['']],[]);$('tab').innerHTML='';return}
+ $('ts').textContent=`${nomeMes(S.mes)} comparado com ${nomeMes(ap)}.`;
+ const a=grupo(l,0),b=grupo(la,0),ch=x=>x.map(r=>r[1]+'/'+r[2]).sort().join(),e=[...a].filter(([p])=>!b.has(p)),s=[...b].filter(([p])=>!a.has(p)),m=[...a].filter(([p,x])=>b.has(p)&&ch(x)!=ch(b.get(p)));
+ const k=S.sec>=0||S.poder=='c'?2:1,nm=k==1?D.sec:D.cargo,A=grupo(l,k),B=grupo(la,k),df=[...new Set([...A.keys(),...B.keys()])].map(i=>[i,soma(A.get(i)||[],6),soma(B.get(i)||[],6)]).filter(x=>x[1]!=null&&x[2]!=null).map(([i,x,y])=>[i,x-y]);
+ const li=x=>x.length?'<ul>'+x.map(([i,v])=>`<li>${lk(k==1?{sec:i}:{cargo:i,sec:S.poder=='c'?CAM:S.sec},nm[i])}<span class="n">${sinal(v)}</span></li>`).join('')+'</ul>':'<p class="s">Nenhum caso neste mês.</p>',q=k==1?'secretarias':'cargos';
+ $('extra').innerHTML=(S.cargo<0&&S.q.trim().length<3?`<div class="dois"><div><h3>Onde a folha mais subiu</h3>${li(df.filter(x=>x[1]>0.004).sort((x,y)=>y[1]-x[1]).slice(0,5))}</div><div><h3>Onde a folha mais caiu</h3>${li(df.filter(x=>x[1]<-0.004).sort((x,y)=>x[1]-y[1]).slice(0,5))}</div></div>`:'')
+  +opc('lado',[['e',`Entraram: ${N(e.length)}`],['s',`Saíram: ${N(s.length)}`],['m',`Mudaram de cargo ou secretaria: ${N(m.length)}`]])
+  +`<p class="s">${{e:'Pessoas que não estavam na folha do mês anterior'+(S.sec>=0?' desta secretaria':'')+'.',s:'Pessoas que estavam na folha do mês anterior'+(S.sec>=0?' desta secretaria':'')+' e não aparecem neste. Pode ser fim de contrato, exoneração, aposentadoria, licença ou falha do portal.',m:'Pessoas que continuam na folha com cargo, secretaria ou número de vínculos diferente.'}[S.lado]}</p>`;
+ const un=(x,i,n)=>[...new Set(x.map(r=>n[r[i]]))].join(' + '),pes=p=>({v:D.pessoas[p],h:lk({pessoa:p},D.pessoas[p])}),ord=x=>x.sort((p,q)=>D.pessoas[p[0]].localeCompare(D.pessoas[q[0]],'pt-BR'));
+ if(S.lado=='m')tabela([['Servidor'],['Antes'],['Agora'],['Bruto antes','n op'],['Bruto agora','n']],ord(m).map(([p,x])=>{const y=b.get(p),d=z=>[...new Set(z.map(r=>D.cargo[r[2]]+' ('+D.sec[r[1]]+')'))].join(' + ');return[pes(p),{v:d(y)},{v:d(x)},din(soma(y,6)),din(soma(x,6))]}),1);
+ else tabela([['Servidor'],['Secretaria'],['Cargo'],['Vínculo','op'],[S.lado=='e'?'Bruto':'Último bruto','n']],ord(S.lado=='e'?e:s).map(([p,x])=>[pes(p),{v:un(x,1,D.sec)},{v:un(x,2,D.cargo)},{v:un(x,3,D.vinc)},din(soma(x,6))]),1)}
+function vinculos(l,la,onde){const val=(x,g)=>{const y=x.filter(r=>gv[r[3]]==g);return S.med=='n'?y.length:soma(y,6)||0},ser=NORMAIS.map(c=>{const x=recorte(c);return[c,GV.map((_,g)=>val(x,g))]}),mx=Math.max(1,...ser.map(x=>x[1].reduce((a,b)=>a+b))),fm=v=>S.med=='n'?N(v):R(v);
+ $('tt').textContent='Vínculos: '+onde;$('ts').textContent='Efetivos, contratados e comissionados, mês a mês. Clique em uma coluna para abrir o mês.';
+ $('extra').innerHTML=opc('med',[['n','Quantidade'],['r','Valor bruto']])+`<div class="leg">${GV.map((n,g)=>`<span><i class="am" style="background:${COR[g]}"></i>${n}</span>`).join('')}</div><div class="graf"><div class="cols pilha">${ser.map(([c,v])=>{const d=nomeMes(c)+': '+GV.map((n,g)=>n+' '+fm(v[g])).join(', ')+(faltam(c).length?' (mês incompleto)':'');return`<button data-ir='{"mes":"${c}"}' class="${c==S.mes?'on':''}" data-d="${d}" aria-label="${d}">${[3,2,1,0].map(g=>v[g]?`<i style="height:${v[g]/mx*100}%;background:${COR[g]}"></i>`:'').join('')}</button>`}).join('')}</div><div class="anos">${$('anos').innerHTML}</div></div><h3 style="margin-top:22px">${nomeMes(S.mes)[0].toUpperCase()+nomeMes(S.mes).slice(1)}</h3>`;
+ const tot=soma(l,6);tabela([['Vínculo'],['Quantidade','n'],['% dos vínculos','n op'],['Total bruto','n'],['% do valor','n'],['Média','n op'],['Mês anterior','n op']],GV.map((n,g)=>{const x=l.filter(r=>gv[r[3]]==g),t=soma(x,6),pc=(a,b)=>{const v=b?a/b*100:null;return{v:v==null?'':+v.toFixed(1),h:v==null?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'}},an=la&&la.filter(r=>gv[r[3]]==g).length;return[{v:n,h:`<i class="am" style="background:${COR[g]}"></i>${n}`+(g==3?'<br><span class="s">agentes políticos, estagiários e requisitados</span>':'')},{v:x.length,h:N(x.length)},pc(x.length,l.length),din(t),pc(t||0,tot),din(x.length&&t!=null?+(t/x.length).toFixed(2):null),la?{v:x.length-an,h:(x.length>=an?'+':'−')+N(Math.abs(x.length-an))}:{v:'',h:'—'}]}))}
+const din=v=>({v,h:R(v)});
+function grupos(l,la,k,tot){const nomes=k==1?D.sec:D.cargo,ga=la&&grupo(la,k),g=[...grupo(l,k)].map(([i,x])=>[i,x,soma(x,6)]).sort((a,b)=>(b[2]||0)-(a[2]||0)),mx=g.length&&g[0][2]||1;
+ $('tt').textContent=(k==1?'Secretarias e órgãos':'Cargos: '+D.sec[S.sec])+' em '+nomeMes(S.mes);$('ts').textContent=`${N(g.length)} ${k==1?(g.length==1?'órgão':'órgãos'):(g.length==1?'cargo':'cargos')}. Clique em um nome para ver ${k==1?'os cargos':'os servidores'}.`;
+ tabela([[k==1?'Secretaria':'Cargo'],['Vínculos','n'],['Total bruto','n'],['% do total','n op'],['Média','n op'],['Mês anterior','n op']],g.map(([i,x,t])=>[{v:nomes[i],h:lk(k==1?{sec:i}:{cargo:i},nomes[i])+`<div class="barra"><i style="width:${(t||0)/mx*100}%"></i></div>`},{v:x.length,h:N(x.length)},din(t),{v:t==null||!tot?'':+(t/tot*100).toFixed(1),h:t==null||!tot?'—':(t/tot*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'},din(t==null?null:+(t/x.length).toFixed(2)),(z=>({v:z,h:z}))(ga?ga.has(i)?varia(t,soma(ga.get(i),6)):'novo':'—')]))}
+function gente(l,onde){l=[...l].sort((a,b)=>(b[6]||0)-(a[6]||0));$('tt').textContent='Servidores: '+onde;$('ts').textContent=`${N(l.length)} vínculos em ${nomeMes(S.mes)}. Clique em um nome para ver o histórico.`;
+ tabela([['Servidor'],['Secretaria'],['Cargo'],['Vínculo','op'],['Salário base','n op'],['Bruto','n'],['Líquido','n']],l.map(r=>[{v:D.pessoas[r[0]],h:lk({pessoa:r[0]},D.pessoas[r[0]])},{v:D.sec[r[1]]},{v:D.cargo[r[2]]},{v:D.vinc[r[3]]},din(r[5]),din(r[6]),din(r[8])]),1)}
+function pessoa(){const L=[];for(const c of[...TODOS].reverse())for(const r of D.meses[c])if(r[0]==S.pessoa)L.push([{v:nomeMes(c)},{v:D.sec[r[1]]},{v:D.cargo[r[2]]},{v:D.vinc[r[3]]},din(r[5]),din(r[6]),din(r[7]),din(r[8])]);
+ $('tt').textContent=D.pessoas[S.pessoa];$('ts').textContent='Histórico em todos os meses disponíveis.';tabela([['Mês'],['Secretaria'],['Cargo'],['Vínculo','op'],['Salário base','n op'],['Bruto','n'],['INSS e IR','n op'],['Líquido','n']],L)}
+$('mes').innerHTML=[...TODOS].reverse().map(c=>`<option value="${c}">${nomeMes(c)}</option>`).join('');
+$('vinc').innerHTML='<option value="-1">Todos</option>'+D.vinc.map((v,i)=>`<option value="${i}">${E(v)}</option>`).join('');$('ger').textContent=D.gerado;
+$('mes').onchange=e=>ir({mes:e.target.value});$('poder').onchange=e=>ir({poder:e.target.value,sec:-1,cargo:-1,pessoa:-1});$('sec').onchange=e=>ir({sec:+e.target.value,cargo:-1,pessoa:-1});$('vinc').onchange=e=>ir({vinc:+e.target.value,pessoa:-1});
+$('ant').onclick=()=>ir({mes:TODOS[TODOS.indexOf(S.mes)-1]});$('prox').onclick=()=>ir({mes:TODOS[TODOS.indexOf(S.mes)+1]});
+let tm;$('busca').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>ir({q:e.target.value,pessoa:-1}),250)};$('mais').onclick=()=>{limite+=500;desenha()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){const o=JSON.parse(b.dataset.ir);if('q'in o)$('busca').value='';ir(o);if(!('mes'in o||'aba'in o||'lado'in o||'med'in o))$('trilha').scrollIntoView({block:'nearest'})}});
+document.onpointermove=e=>{const b=e.target.closest('[data-d]'),d=$('dica');if(!b){d.style.display='none';return}d.textContent=b.dataset.d;d.style.display='block';d.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-d.offsetWidth-8))+'px';d.style.maxWidth='min(420px,94vw)';d.style.top=Math.max(4,e.clientY-d.offsetHeight-12)+'px'};document.documentElement.onpointerleave=()=>$('dica').style.display='none';
+$('csv').onclick=()=>{const t=planilha.map(r=>r.map(c=>c==null?'':typeof c=='number'?String(c).replace('.',','):'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=`de-olho-na-folha-${S.mes}.csv`;a.click()};
+desenha();
+// situação dos dados: só no site; no arquivo avulso não há o que atualizar
+if(location.protocol.startsWith('http')){const br=d=>d.split('-').reverse().join('/'),ate=nomeMes([...NORMAIS].at(-1)),diz=t=>$('estadoTx').textContent=`Dados até ${ate}. ${t}`;let nova=false;$('estado').hidden=false;diz(`Verificados em ${br(D.verificado)}.`);
+ const ver=async()=>{try{const v=await(await fetch('verificado.json?'+Date.now(),{cache:'no-store'})).json();nova=v.versao!=D.versao;diz(nova?'Há uma versão mais nova.':`Verificados em ${br(v.verificado)}.`);return true}catch{return false}};ver();
+ $('atual').onclick=async()=>{diz('Procurando...');if(!await ver())return diz('Sem internet agora. Você está vendo a cópia guardada neste aparelho.');if(!nova)return diz('Você já está com a versão mais nova.');
+  diz('Baixando a versão nova...');try{const r=await fetch('./?v='+Date.now(),{cache:'reload'});if(!r.ok)throw 0;for(const k of await caches.keys())await(await caches.open(k)).put('./',r.clone())}catch{return diz('Não foi possível baixar agora. Tente de novo em alguns minutos.')}location.reload()}}
+/*OFFLINE*/
+</script></body></html>
